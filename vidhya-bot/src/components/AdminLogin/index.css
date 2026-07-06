@@ -1,0 +1,161 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.admin-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Darker, slate/charcoal theme for Admin */
+.admin-left {
+  background: linear-gradient(160deg, #0f172a 0%, #1e293b 60%, #020617 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-left::before {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.15) 0%, transparent 70%); /* Subtle red hue for admin */
+  pointer-events: none;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.admin-icon { height: 40px; width: auto; object-fit: contain; }
+.admin-text { height: 28px; width: auto; object-fit: contain; }
+
+.admin-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 46px; 
+  font-weight: 900;
+  line-height: 1.2; 
+  color: #ffffff;
+  letter-spacing: -0.5px; 
+}
+
+.admin-headline em {
+  font-style: italic;
+  color: #ef4444; /* Red accent for Admin */
+}
+
+/* Right side */
+.admin-right {
+  display: flex;
+  justify-content: center;
+  padding: 60px 48px;
+  background: #f8fafc; /* Slightly cooler grey than the student page */
+  position: relative;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.admin-card {
+  width: 100%;
+  max-width: 420px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-card h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.admin-card p {
+  font-size: 15px;
+  color: #64748b;
+  margin-top: -12px;
+}
+
+.admin-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.admin-form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.admin-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.admin-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: #e2e8f0;
+  font-size: 15px;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.admin-input:focus {
+  border-color: #ef4444;
+  background: #ffffff;
+}
+
+.admin-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 8px;
+}
+
+.admin-btn:hover { background: #1e293b; transform: translateY(-1px); }
+
+.admin-footer {
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 20px;
+}
+
+.admin-footer button {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .admin-wrap { grid-template-columns: 1fr; }
+  .admin-left { display: none; }
+  .admin-right { padding: 24px 16px; }
+}

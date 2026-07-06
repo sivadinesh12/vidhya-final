@@ -1,0 +1,277 @@
+/* ── Login Page ──────────────────────────────────────── */
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* --- Left dark panel --- */
+.login-left {
+  background: linear-gradient(160deg, #0d1117 0%, #0d1f35 60%, #0a1a2e 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-left::before {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20,80,60,0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* --- Brand Logo Area --- */
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Controls space between the icon and text */
+  background: transparent !important; 
+  border: none !important;          
+  padding: 0;
+  margin-bottom: 36px;
+  width: fit-content;
+  box-shadow: none;                  
+}
+
+/* Image 1: The Icon */
+.brand-icon {
+  height: 100px; /* Adjust height based on how big you want the logo icon */
+  width: auto;
+  object-fit: contain;
+}
+
+/* Image 2: The Text */
+.brand-text {
+  height: 118px; /* Text images usually need to be slightly shorter than the icon to look balanced */
+  width: auto;
+  object-fit: contain;
+}
+
+.login-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 46px; 
+  font-weight: 900;
+  line-height: 1.2; 
+  color: #ffffff;
+  letter-spacing: -0.5px; 
+}
+
+.login-headline em {
+  font-style: italic;
+  color: #c9922a;
+}
+
+/* --- Right cream panel --- */
+.login-right {
+  display: flex;
+  justify-content: center;
+  padding: 60px 48px;
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%) !important; 
+  position: relative;
+  overflow-y: auto; /* Adds a scrollbar ONLY to this side when needed */
+  height: 100%;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  margin: auto 0; /* Centers it vertically when there is extra space */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Adds consistent spacing between form elements */
+}
+
+.login-card h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: #1a1a2e;
+  line-height: 1.2;
+}
+
+.login-card p {
+  font-size: 15px;
+  color: #7a8099;
+  margin-top: -12px;
+}
+
+/* Error banner */
+.error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+/* Form */
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 6px; 
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #8892a4;
+  text-transform: uppercase;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: #eef0f8;
+  font-size: 15px;
+  color: #1a1a2e;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.form-input:focus {
+  border-color: #4a6cf7;
+  background: #ffffff;
+}
+
+.form-input::placeholder { 
+  color: #b0b8cc; 
+}
+
+/* Primary button */
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  background: #1a1a2e;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+  margin-top: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #2d2d5e;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled { 
+  opacity: 0.6; 
+  cursor: not-allowed; 
+}
+
+/* Google Sign-in button (using secondary class) */
+.btn-secondary {
+  background: #ffffff;
+  border: 1px solid #dde0ea;
+  color: #1a1a2e;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #f5f6fa;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b0b8cc;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #dde0ea;
+}
+
+/* Social & Signup rows */
+.social-row {
+  display: flex;
+  justify-content: center;
+}
+
+.signup-row {
+  text-align: center;
+  font-size: 14px;
+  color: #8892a4;
+  margin-top: 8px;
+}
+
+.signup-row button {
+  background: none;
+  border: none;
+  color: #1a6ef7;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.signup-row button:hover { 
+  color: #7c3aed; 
+}
+
+/* Google note */
+.google-note {
+  font-size: 11px;
+  color: #8a9bb0;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  line-height: 1.5;
+  border: 1px solid #e8e8e8;
+}
+
+.google-note code {
+  font-family: monospace;
+  background: #e8e8e8;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .login-wrap { grid-template-columns: 1fr; }
+  .login-left { display: none; }
+  .login-right { padding: 24px 16px; }
+}

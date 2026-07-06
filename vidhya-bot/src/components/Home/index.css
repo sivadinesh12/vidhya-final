@@ -1,0 +1,433 @@
+
+/* ═══════════════════════════════════════════
+   VIDYA HOME PAGE — CLEAN CSS (no conflicts)
+   All classes prefixed with home- to avoid
+   conflicts with PageLayout/SideNav styles.
+═══════════════════════════════════════════ */
+
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef8ff 0%, #f8fcff 45%, #eaf6ff 100%);
+}
+
+/* ── HERO ─────────────────────────────────── */
+.home-hero {
+  padding: 60px 60px 50px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #eef8ff 0%, #f8fcff 100%);
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(47,156,255,0.15), transparent 35%),
+    radial-gradient(circle at 85% 30%, rgba(124,77,255,0.14), transparent 35%);
+  pointer-events: none;
+}
+
+.home-hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero-content { min-width: 0; }
+
+.home-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(47,156,255,0.12);
+  border: 1px solid rgba(47,156,255,0.25);
+  border-radius: 30px;
+  padding: 6px 16px;
+  margin-bottom: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #2f9cff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.home-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 52px;
+  color: #101820;
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 18px;
+}
+
+.home-hero-name {
+  background: linear-gradient(135deg, #2f9cff, #7c4dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+}
+
+.home-hero p {
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 28px;
+}
+
+.home-hero-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.home-btn-solid,
+.home-btn-outline {
+  padding: 11px 26px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  border: none;
+}
+
+.home-btn-solid {
+  background: linear-gradient(135deg, #2f9cff, #7c4dff);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(47,156,255,0.3);
+}
+
+.home-btn-outline {
+  background: #ffffff;
+  color: #101820;
+  border: 1.5px solid #d9e6f2;
+}
+
+.home-btn-solid:hover,
+.home-btn-outline:hover {
+  transform: translateY(-2px);
+  opacity: 0.93;
+}
+
+/* ── STATS ─────────────────────────────────── */
+.home-hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-stat-card {
+  background: #ffffff;
+  border: 1px solid #d9e6f2;
+  border-radius: 18px;
+  padding: 22px 28px;
+  text-align: center;
+  min-width: 155px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(47,156,255,0.16);
+}
+
+.home-stat-num {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #2f9cff, #7c4dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-stat-lbl {
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+/* ── MAIN CONTENT ──────────────────────────── */
+.home-main {
+  padding: 44px 60px 70px;
+}
+
+/* ── SECTION HEADER ────────────────────────── */
+.home-section-header {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 900;
+  color: #101820;
+}
+
+.home-section-title span {
+  background: linear-gradient(135deg, #2f9cff, #7c4dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-see-all {
+  font-size: 14px;
+  color: #2f9cff;
+  font-weight: 800;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ── QUICK ACCESS ──────────────────────────── */
+.home-quick-grid {
+  max-width: 1100px;
+  margin: 0 auto 50px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.home-quick-card {
+  background: #ffffff;
+  border: 1px solid #d9e6f2;
+  border-radius: 16px;
+  padding: 22px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-quick-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(47,156,255,0.16);
+  border-color: rgba(47,156,255,0.35);
+}
+
+.home-quick-icon { font-size: 28px; }
+
+.home-quick-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: #101820;
+}
+
+.home-quick-sub {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.home-quick-arrow {
+  margin-top: auto;
+  font-size: 18px;
+  color: #2f9cff;
+}
+
+/* ── PROGRESS SECTION ──────────────────────── */
+.home-progress-section {
+  max-width: 1100px;
+  margin: 0 auto 50px;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 22px;
+}
+
+.home-progress-card {
+  background: #ffffff;
+  border: 1px solid #d9e6f2;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+}
+
+.home-progress-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  color: #101820;
+}
+
+.home-chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.home-chapter-item:last-child { border-bottom: none; }
+
+.home-chapter-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.home-chapter-info { flex: 1; min-width: 0; }
+
+.home-chapter-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #101820;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-chapter-sub {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.home-progress-bar-wrap { margin-top: 7px; }
+
+.home-progress-bar {
+  height: 6px;
+  background: #dbeafe;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.home-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+.home-progress-pct {
+  font-size: 11px;
+  font-weight: 800;
+  text-align: right;
+  margin-top: 3px;
+}
+
+/* ── SCHEDULE ──────────────────────────────── */
+.home-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-schedule-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fcff;
+  border: 1px solid #d9e6f2;
+  transition: all 0.25s ease;
+}
+
+.home-schedule-item:hover {
+  background: #eef6ff;
+  border-color: rgba(47,156,255,0.3);
+}
+
+.home-schedule-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.home-schedule-time {
+  font-size: 11px;
+  font-weight: 900;
+  color: #2f9cff;
+  min-width: 42px;
+}
+
+.home-schedule-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #101820;
+}
+
+.home-schedule-detail {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* ── RESPONSIVE ────────────────────────────── */
+@media (max-width: 1100px) {
+  .home-quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-progress-section {
+    grid-template-columns: 1fr;
+  }
+  .home-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .home-hero-stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    padding: 36px 24px 30px;
+  }
+  .home-main {
+    padding: 30px 24px 50px;
+  }
+  .home-hero h1 {
+    font-size: 38px;
+  }
+  .home-quick-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .home-hero {
+    padding: 28px 16px 24px;
+  }
+  .home-main {
+    padding: 24px 16px 40px;
+  }
+  .home-hero h1 {
+    font-size: 30px;
+  }
+  .home-quick-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-hero-btns {
+    flex-direction: column;
+  }
+}
