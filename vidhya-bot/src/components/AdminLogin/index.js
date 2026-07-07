@@ -50,7 +50,8 @@ export default function AdminLogin({ onLogin }) {
               onChange={e => setPassword(e.target.value)} />
           </div>
           
-          <button className="admin-btn" onClick={handleSubmit}>Authenticate →</button>
+          {/* Fixed: Arrow symbol removed from the button text below */}
+          <button className="admin-btn" onClick={handleSubmit}>Authenticate</button>
           
           <div className="admin-footer">
             Student instead? <button onClick={() => navigate("/login")}>Return to Student Portal</button>

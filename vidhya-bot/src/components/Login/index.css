@@ -16,7 +16,6 @@
   background: linear-gradient(160deg, #0d1117 0%, #0d1f35 60%, #0a1a2e 100%);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 60px 56px;
   position: relative;
   overflow: hidden;
@@ -32,31 +31,38 @@
   pointer-events: none;
 }
 
-/* --- Brand Logo Area --- */
+.brand-badge-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* --- Brand Logo Area Fixed Alignment --- */
 .brand-badge {
   display: flex;
-  align-items: center;
-  gap: 8px; /* Controls space between the icon and text */
+  align-items: center;  /* Centers them vertically perfectly */
+  gap: 12px;            /* Clean horizontal spacing between icon and text */
   background: transparent !important; 
   border: none !important;          
   padding: 0;
-  margin-bottom: 36px;
   width: fit-content;
-  box-shadow: none;                  
+  box-shadow: none;
 }
 
-/* Image 1: The Icon */
+/* Image 1: Optimized Icon Size */
 .brand-icon {
-  height: 100px; /* Adjust height based on how big you want the logo icon */
+  height: 80px;         /* Scaled down from 100px to fit perfectly */
   width: auto;
   object-fit: contain;
+  display: block;
 }
 
-/* Image 2: The Text */
+/* Image 2: Optimized Text Size */
 .brand-text {
-  height: 118px; /* Text images usually need to be slightly shorter than the icon to look balanced */
+  height: 130px;         /* Adjusted down from 118px to align proportionally with the icon */
   width: auto;
   object-fit: contain;
+  display: block;
 }
 
 .login-headline {
@@ -66,6 +72,7 @@
   line-height: 1.2; 
   color: #ffffff;
   letter-spacing: -0.5px; 
+  margin-top: 60px;
 }
 
 .login-headline em {
@@ -73,14 +80,66 @@
   color: #c9922a;
 }
 
-/* --- Right cream panel --- */
+/* --- Floating Partner Advertisement Slider --- */
+.partner-slider-wrap {
+  margin-top: auto; 
+  padding-top: 40px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.partner-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #64748b; 
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.partner-track {
+  display: flex;
+  width: max-content;
+  overflow: hidden;
+}
+
+.partner-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 40px;
+  padding-right: 40px;
+  animation: scrollPartners 20s linear infinite;
+}
+
+.partner-logo {
+  font-size: 16px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.4); 
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  cursor: default;
+  transition: color 0.2s;
+}
+
+.partner-logo:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes scrollPartners {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* --- Right panel --- */
 .login-right {
   display: flex;
   justify-content: center;
   padding: 60px 48px;
   background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%) !important; 
   position: relative;
-  overflow-y: auto; /* Adds a scrollbar ONLY to this side when needed */
+  overflow-y: auto; 
   height: 100%;
 }
 
@@ -89,10 +148,10 @@
   max-width: 420px;
   position: relative;
   z-index: 1;
-  margin: auto 0; /* Centers it vertically when there is extra space */
+  margin: auto 0; 
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Adds consistent spacing between form elements */
+  gap: 20px; 
 }
 
 .login-card h2 {
@@ -109,7 +168,6 @@
   margin-top: -12px;
 }
 
-/* Error banner */
 .error-banner {
   background: #fef2f2;
   border: 1px solid #fecaca;
@@ -120,7 +178,6 @@
   font-weight: 500;
 }
 
-/* Form */
 .form-group { 
   display: flex; 
   flex-direction: column; 
@@ -157,7 +214,6 @@
   color: #b0b8cc; 
 }
 
-/* Primary button */
 .btn-primary {
   width: 100%;
   padding: 15px;
@@ -172,6 +228,9 @@
   transition: background 0.2s, transform 0.15s;
   letter-spacing: 0.3px;
   margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -184,7 +243,6 @@
   cursor: not-allowed; 
 }
 
-/* Google Sign-in button (using secondary class) */
 .btn-secondary {
   background: #ffffff;
   border: 1px solid #dde0ea;
@@ -196,13 +254,15 @@
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
   transition: background 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .btn-secondary:hover {
   background: #f5f6fa;
 }
 
-/* Divider */
 .divider {
   display: flex;
   align-items: center;
@@ -220,7 +280,6 @@
   background: #dde0ea;
 }
 
-/* Social & Signup rows */
 .social-row {
   display: flex;
   justify-content: center;
@@ -249,7 +308,6 @@
   color: #7c3aed; 
 }
 
-/* Google note */
 .google-note {
   font-size: 11px;
   color: #8a9bb0;
@@ -269,7 +327,6 @@
   font-size: 10px;
 }
 
-/* --- Responsive --- */
 @media (max-width: 768px) {
   .login-wrap { grid-template-columns: 1fr; }
   .login-left { display: none; }

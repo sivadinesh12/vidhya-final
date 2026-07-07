@@ -1,22 +1,26 @@
-
 /* ═══════════════════════════════════════════
-   VIDYA HOME PAGE — CLEAN CSS (no conflicts)
-   All classes prefixed with home- to avoid
-   conflicts with PageLayout/SideNav styles.
+    VIDYA HOME PAGE — CLEAN CSS (no conflicts)
+    All classes prefixed with home- to avoid
+    conflicts with PageLayout/SideNav styles.
 ═══════════════════════════════════════════ */
 
 .home-page {
   width: 100%;
+  max-width: 100%;
   min-height: 100vh;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Guaranteed layout lock down */
   background: linear-gradient(135deg, #eef8ff 0%, #f8fcff 45%, #eaf6ff 100%);
 }
 
 /* ── HERO ─────────────────────────────────── */
 .home-hero {
-  padding: 60px 60px 50px;
+  padding: 40px 5%; /* Fluid percentage alignment to match standard layouts */
   position: relative;
   overflow: hidden;
   background: linear-gradient(135deg, #eef8ff 0%, #f8fcff 100%);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .home-hero::before {
@@ -30,7 +34,8 @@
 }
 
 .home-hero-inner {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1280px; /* Upgraded width constraints to utilize modern space */
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -38,6 +43,7 @@
   gap: 48px;
   position: relative;
   z-index: 1;
+  box-sizing: border-box;
 }
 
 .home-hero-content { min-width: 0; }
@@ -162,17 +168,20 @@
 
 /* ── MAIN CONTENT ──────────────────────────── */
 .home-main {
-  padding: 44px 60px 70px;
+  padding: 20px 5% 70px; /* Fluid lateral constraints scaling */
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* ── SECTION HEADER ────────────────────────── */
 .home-section-header {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1280px;
   margin: 0 auto 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  box-sizing: border-box;
 }
 
 .home-section-title {
@@ -201,11 +210,13 @@
 
 /* ── QUICK ACCESS ──────────────────────────── */
 .home-quick-grid {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1280px;
   margin: 0 auto 50px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
+  box-sizing: border-box;
 }
 
 .home-quick-card {
@@ -249,11 +260,13 @@
 
 /* ── PROGRESS SECTION ──────────────────────── */
 .home-progress-section {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1280px;
   margin: 0 auto 50px;
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 22px;
+  box-sizing: border-box;
 }
 
 .home-progress-card {
@@ -262,6 +275,7 @@
   border-radius: 20px;
   padding: 28px;
   box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+  box-sizing: border-box;
 }
 
 .home-progress-card h3 {
@@ -396,16 +410,11 @@
   .home-hero-stats {
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
   }
 }
 
 @media (max-width: 768px) {
-  .home-hero {
-    padding: 36px 24px 30px;
-  }
-  .home-main {
-    padding: 30px 24px 50px;
-  }
   .home-hero h1 {
     font-size: 38px;
   }
@@ -415,12 +424,6 @@
 }
 
 @media (max-width: 500px) {
-  .home-hero {
-    padding: 28px 16px 24px;
-  }
-  .home-main {
-    padding: 24px 16px 40px;
-  }
   .home-hero h1 {
     font-size: 30px;
   }

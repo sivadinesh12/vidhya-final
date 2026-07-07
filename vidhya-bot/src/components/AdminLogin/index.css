@@ -30,12 +30,13 @@
 .admin-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px; /* Increased gap to balance the significantly larger logo elements */
   margin-bottom: 36px;
 }
 
-.admin-icon { height: 40px; width: auto; object-fit: contain; }
-.admin-text { height: 28px; width: auto; object-fit: contain; }
+/* Substantially enlarged logo elements */
+.admin-icon { height: 80px; width: auto; object-fit: contain; }
+.admin-text { height: 100px; width: auto; object-fit: contain; }
 
 .admin-headline {
   font-family: 'Playfair Display', Georgia, serif;

@@ -1,81 +1,69 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import icon from "../../assets/vidya_icon.png"
+import text from "../../assets/vidya_text.png"
 import "./index.css";
 
-// NOTE: Replace this with your actual backend URL (e.g., http://localhost:5000)
 const API_BASE_URL = "http://127.0.0.1:5000/api/v1";
 
 export default function AdminDashboard({ userName, onLogout }) {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("users");
   
-  // State for holding real data from the database
   const [users, setUsers] = useState([]);
   const [tests, setTests] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const handleLogout = () => {
+    // Clear the token on logout so nobody else can use it
+    localStorage.removeItem("token");
     onLogout();
     navigate("/admin");
   };
 
-  // --- API CALLS --- //
+  const fetchUsers = async () => {
+    setLoading(true);
+    try {
+      const token = localStorage.getItem("token");
+      console.log("DEBUG: Sending Token to backend:", token); // <-- Verify this isn't null in your console!
 
-  // Fetch Users whenever the tab changes to users, progress, or access
- const fetchUsers = async () => {
-  setLoading(true);
-  try {
-    const token = localStorage.getItem("token");
-
-    const response = await fetch(
-      `${API_BASE_URL}/users/`,
-      {
+      const response = await fetch(`${API_BASE_URL}/users/`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          ...(token && {
-            Authorization: `Bearer ${token}`,
-          }),
+          ...(token && { Authorization: `Bearer ${token}` }),
         },
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("API Error:", errorText);
+        throw new Error(`Failed to fetch users (${response.status})`);
       }
-    );
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("API Error:", errorText);
-      throw new Error(`Failed to fetch users (${response.status})`);
+      const data = await response.json();
+      setUsers(data);
+    } catch (err) {
+      console.error(err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
+  };
 
-    const data = await response.json();
-    console.log("Users:", data);
-    setUsers(data);
-  } catch (err) {
-    console.error(err);
-    setError(err.message);
-  } finally {
-    setLoading(false);
-  }
-};
-
-  // Fetch Tests whenever the tab changes to tests
   const fetchTests = async () => {
     setLoading(true);
     try {
       const token = localStorage.getItem("token");
-
-      const response = await fetch(
-        `${API_BASE_URL}/tests`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            ...(token && {
-              Authorization: `Bearer ${token}`,
-            }),
-          },
-        }
-      );
+      
+      const response = await fetch(`${API_BASE_URL}/tests`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
+      });
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -92,9 +80,8 @@ export default function AdminDashboard({ userName, onLogout }) {
     }
   };
 
-  // Trigger fetches based on the active tab
   useEffect(() => {
-    setError(""); // clear errors on tab switch
+    setError(""); 
     if (activeTab === "tests") {
       fetchTests();
     } else {
@@ -102,19 +89,19 @@ export default function AdminDashboard({ userName, onLogout }) {
     }
   }, [activeTab]);
 
-
-  // --- USER MANIPULATION ACTIONS --- //
-
   const toggleUserStatus = async (userId, currentStatus) => {
     const newStatus = currentStatus === "Active" ? "Suspended" : "Active";
     try {
+      const token = localStorage.getItem("token");
       const response = await fetch(`${API_BASE_URL}/users/${userId}/status`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          ...(token && { Authorization: `Bearer ${token}` }), 
+        },
         body: JSON.stringify({ status: newStatus })
       });
       if (response.ok) {
-        // Update local state so UI refreshes immediately
         setUsers(users.map(u => u.id === userId ? { ...u, status: newStatus } : u));
       }
     } catch (err) {
@@ -126,11 +113,14 @@ export default function AdminDashboard({ userName, onLogout }) {
     if (!window.confirm("Are you sure you want to delete this user completely?")) return;
     
     try {
+      const token = localStorage.getItem("token");
       const response = await fetch(`${API_BASE_URL}/users/${userId}`, {
-        method: "DELETE"
+        method: "DELETE",
+        headers: {
+          ...(token && { Authorization: `Bearer ${token}` }),
+        }
       });
       if (response.ok) {
-        // Remove user from local state
         setUsers(users.filter(u => u.id !== userId));
       }
     } catch (err) {
@@ -138,27 +128,20 @@ export default function AdminDashboard({ userName, onLogout }) {
     }
   };
 
-
   return (
     <div className="admin-dash-wrap">
-      {/* --- Sidebar --- */}
+      {/* Sidebar */}
       <aside className="admin-sidebar">
         <div className="admin-brand-header">
-          <h2>Vidhya <span>Admin</span></h2>
-        </div>
+          <img src={icon} className="headericon" alt="Vidya Icon"/>
+          {/* Changed from <h2>{text}</h2> to a structured img tag matching your CSS */}
+          <img src={text} className="admin-text" alt="Vidya Text Logo"/>
+          </div>
         <nav className="admin-nav">
-          <button className={activeTab === "users" ? "active" : ""} onClick={() => setActiveTab("users")}>
-            👥 User Management
-          </button>
-          <button className={activeTab === "progress" ? "active" : ""} onClick={() => setActiveTab("progress")}>
-            📈 User Progress
-          </button>
-          <button className={activeTab === "tests" ? "active" : ""} onClick={() => setActiveTab("tests")}>
-            📝 Test Results
-          </button>
-          <button className={activeTab === "access" ? "active" : ""} onClick={() => setActiveTab("access")}>
-            🔐 Access Logs
-          </button>
+          <button className={activeTab === "users" ? "active" : ""} onClick={() => setActiveTab("users")}>👥 User Management</button>
+          <button className={activeTab === "progress" ? "active" : ""} onClick={() => setActiveTab("progress")}>📈 User Progress</button>
+          <button className={activeTab === "tests" ? "active" : ""} onClick={() => setActiveTab("tests")}>📝 Test Results</button>
+          <button className={activeTab === "access" ? "active" : ""} onClick={() => setActiveTab("access")}>🔐 Access Logs</button>
         </nav>
         <div className="admin-logout-zone">
           <div className="admin-profile">Logged in as: <strong>{userName || "Admin"}</strong></div>
@@ -166,7 +149,7 @@ export default function AdminDashboard({ userName, onLogout }) {
         </div>
       </aside>
 
-      {/* --- Main Content Area --- */}
+      {/* Main Content Area */}
       <main className="admin-main">
         <header className="admin-header">
           <h1>
@@ -179,7 +162,6 @@ export default function AdminDashboard({ userName, onLogout }) {
         </header>
 
         <div className="admin-content-card">
-          
           {loading && <p style={{ padding: "20px" }}>Loading data from server...</p>}
           {error && <p style={{ padding: "20px", color: "red" }}>Error: {error}</p>}
           
@@ -188,10 +170,7 @@ export default function AdminDashboard({ userName, onLogout }) {
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Status</th>
-                  <th>Actions</th>
+                  <th>Name</th><th>Email</th><th>Status</th><th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -221,11 +200,7 @@ export default function AdminDashboard({ userName, onLogout }) {
           {!loading && activeTab === "progress" && (
             <table className="admin-table">
               <thead>
-                <tr>
-                  <th>Student Name</th>
-                  <th>Course Completion</th>
-                  <th>Status</th>
-                </tr>
+                <tr><th>Student Name</th><th>Course Completion</th><th>Status</th></tr>
               </thead>
               <tbody>
                 {users.map(user => (
@@ -248,12 +223,7 @@ export default function AdminDashboard({ userName, onLogout }) {
           {!loading && activeTab === "tests" && (
             <table className="admin-table">
               <thead>
-                <tr>
-                  <th>Student Name</th>
-                  <th>Test Name</th>
-                  <th>Score</th>
-                  <th>Date Taken</th>
-                </tr>
+                <tr><th>Student Name</th><th>Test Name</th><th>Score</th><th>Date Taken</th></tr>
               </thead>
               <tbody>
                 {tests.map(test => (
@@ -273,11 +243,7 @@ export default function AdminDashboard({ userName, onLogout }) {
           {!loading && activeTab === "access" && (
             <table className="admin-table">
               <thead>
-                <tr>
-                  <th>User Email</th>
-                  <th>Last Login Timestamp</th>
-                  <th>IP / Location</th>
-                </tr>
+                <tr><th>User Email</th><th>Last Login Timestamp</th><th>IP / Location</th></tr>
               </thead>
               <tbody>
                 {users.map(user => (
@@ -290,7 +256,6 @@ export default function AdminDashboard({ userName, onLogout }) {
               </tbody>
             </table>
           )}
-
         </div>
       </main>
     </div>

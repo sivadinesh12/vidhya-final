@@ -1,8 +1,7 @@
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import "./SideNav.css";
+import "./SideNav.css"; // We will rewrite this CSS file below to handle the horizontal layout
 
-// "Study" section completely removed
 const NAV = [
   {
     label: "Main",
@@ -21,89 +20,78 @@ const NAV = [
   {
     label: "Insights",
     items: [
-      { icon: "📊", label: "Analytics",   path: "/analytics" },
-      { icon: "📈", label: "Progress",    path: "/progress" },
+      { icon: "📊", label: "Analytics",    path: "/analytics" },
+      { icon: "📈", label: "Progress",     path: "/progress" },
     ],
   },
   {
     label: "AI Tutor",
     items: [
-      { icon: "🤖", label: "VIDYA AI",    path: "/vidya" },
+      { icon: "🤖", label: "VIDYA AI",     path: "/vidya" },
     ],
   },
 ];
 
-export default function SideNav({ userName, onLogout, collapsed, setCollapsed }) {
+export default function TopNav({ userName, onLogout }) {
   const navigate = useNavigate();
   const location = useLocation();
 
   return (
-    <aside className={`sidenav ${collapsed ? "collapsed" : ""}`}>
+    <nav className="topnav">
       
-      {/* HEADER WITH ICON AND TEXT LOGO */}
-      <div className="sidenav-header" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        
+      {/* LEFT: Logo Branding Group */}
+      <div className="topnav-brand-group">
         {/* 1. The Icon */}
         <img 
           src={require("../../assets/vidya_icon.png")} 
           alt="Vidya Icon" 
-          style={{ width: '36px', height: '36px', borderRadius: '8px' }} 
+          className="topnav-icon-img"
         />
         
         {/* 2. The Text Logo */}
         <img 
           src={require("../../assets/vidya_text.png")} 
           alt="Vidya Text Logo" 
-          className="sidenav-brand" 
-          style={{ 
-            height: '70px', 
-            objectFit: 'contain',
-            filter: 'brightness(0) invert(1)' // 🔥 This forces the colored text to pure white
-          }} 
+          className="topnav-text-img" 
         />
-        
       </div>
 
-      {/* Collapse toggle */}
-      <button className="sidenav-toggle" onClick={() => setCollapsed(c => !c)}>
-        {collapsed ? "›" : "‹"}
-      </button>
-
-      {/* Nav */}
-      <nav className="sidenav-nav">
-        {NAV.map(section => (
-          <div key={section.label} className="sidenav-section">
-            {!collapsed && <div className="sidenav-section-label">{section.label}</div>}
-            {section.items.map(item => (
-              <button
-                key={item.path}
-                className={`sidenav-item ${location.pathname === item.path ? "active" : ""}`}
-                onClick={() => navigate(item.path)}
-                title={collapsed ? item.label : ""}
-              >
-                <span className="sidenav-item-icon">{item.icon}</span>
-                {!collapsed && <span className="sidenav-item-label">{item.label}</span>}
-              </button>
-            ))}
-          </div>
-        ))}
-      </nav>
-
-      {/* Footer */}
-      <div className="sidenav-footer">
-        <div className="sidenav-user">
-          <div className="sidenav-avatar">{userName?.[0]?.toUpperCase() || "S"}</div>
-          {!collapsed && (
-            <div className="sidenav-user-info">
-              <div className="sidenav-user-name">{userName}</div>
-              <div className="sidenav-user-role">Student</div>
+      {/* MIDDLE: Horizontal Navigation Items */}
+      <div className="topnav-menu-wrapper">
+        {NAV.map((section, idx) => (
+          <React.Fragment key={section.label}>
+            <div className="topnav-section">
+              {section.items.map(item => (
+                <button
+                  key={item.path}
+                  className={`topnav-item ${location.pathname === item.path ? "active" : ""}`}
+                  onClick={() => navigate(item.path)}
+                >
+                  <span className="topnav-item-icon">{item.icon}</span>
+                  <span className="topnav-item-label">{item.label}</span>
+                </button>
+              ))}
             </div>
-          )}
+            {/* Renders a divider bar between sections, but skips the last one */}
+            {idx < NAV.length - 1 && <div className="topnav-section-divider"></div>}
+          </React.Fragment>
+        ))}
+      </div>
+
+      {/* RIGHT: User Profile and Logout */}
+      <div className="topnav-profile-group">
+        <div className="topnav-user-card">
+          <div className="topnav-avatar">{userName?.[0]?.toUpperCase() || "S"}</div>
+          <div className="topnav-user-info">
+            <div className="topnav-user-name">{userName || "ssuresh96153"}</div>
+            <div className="topnav-user-role">Student</div>
+          </div>
         </div>
-        <button className="sidenav-logout" onClick={onLogout} title="Sign Out">
-          {collapsed ? "⏻" : "Sign Out"}
+        <button className="topnav-logout-btn" onClick={onLogout}>
+          Sign Out
         </button>
       </div>
-    </aside>
+
+    </nav>
   );
 }
