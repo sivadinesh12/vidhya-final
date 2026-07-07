@@ -9,7 +9,7 @@
 .page-content {
   flex: 1;
   margin-left: 0 !important;
-  padding: 32px 40px; /* Generous breathing padding for your dashboard cards */
+  /* Generous breathing padding for your dashboard cards */
   min-height: 100vh;
   width: 100%;
   max-width: 100%;    /* Overrides hard width caps so content fills the page */
