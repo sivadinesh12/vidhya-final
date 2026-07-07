@@ -8,59 +8,52 @@
 .topnav {
   width: 100%;
   height: 72px;
-  background-color: #0f172a; 
+  background-color: #0f172a; /* Main navy/slate theme */
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
   position: sticky;
   top: 0;
-  left: 0;
   z-index: 1000;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   font-family: 'DM Sans', sans-serif;
 }
 
-/* --- LEFT ZONE: Branding Wrapper --- */
+/* --- Left Side Branding --- */
 .topnav-brand-group {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex: 1;             /* Allocates equal layout share */
-  justify-content: flex-start;
-  min-width: 160px;    /* Safeguards branding from zero-shrinking */
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .topnav-icon-img {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 50px;
+  height: 60px;
+  border-radius: 10px;
   object-fit: contain;
-  display: block;
 }
 
 .topnav-text-img {
-  height: 28px;        /* Optimized profile size balance */
+  height: 70px;
   width: auto;
   object-fit: contain;
-  display: block;
-  filter: brightness(0) invert(1); 
+  filter: brightness(0) invert(1); /* Forces branding text to clean white */
 }
 
-/* --- MIDDLE ZONE: Navigation Wrapper --- */
+/* --- Middle Menu Items --- */
 .topnav-menu-wrapper {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   height: 100%;
-  justify-content: center;
-  flex: 2;             /* Grants core mid-section breathing room */
 }
 
 .topnav-section {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .topnav-item {
@@ -69,7 +62,7 @@
   color: #94a3b8;
   font-size: 14px;
   font-weight: 500;
-  padding: 8px 12px;   /* Tightened padding to save precious horizontal space */
+  padding: 8px 14px;
   border-radius: 6px;
   cursor: pointer;
   display: flex;
@@ -86,25 +79,23 @@
 
 .topnav-item.active {
   background: #1e293b;
-  color: #ef4444; 
+  color: #ef4444; /* Golden-red color theme highlight */
 }
 
 /* Category Dividers */
 .topnav-section-divider {
   width: 1px;
-  height: 18px;
-  background-color: rgba(255, 255, 255, 0.15);
-  margin: 0 4px;       /* Tightened spacing margin */
-  flex-shrink: 0;
+  height: 20px;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin: 0 8px;
 }
 
-/* --- RIGHT ZONE: User Profile & Actions --- */
+/* --- Right Side User Profile --- */
 .topnav-profile-group {
   display: flex;
   align-items: center;
-  gap: 14px;
-  flex: 1;             /* Matches the left zone flex properties */
-  justify-content: flex-end;
+  gap: 16px;
+  flex-shrink: 0;
 }
 
 .topnav-user-card {
@@ -117,7 +108,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: #14b8a6; 
+  background-color: #14b8a6; /* Vibrant original profile green */
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -154,7 +145,6 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  white-space: nowrap;
 }
 
 .topnav-logout-btn:hover {
@@ -162,18 +152,12 @@
   color: #ffffff;
 }
 
-/* --- High-Density Display Optimization --- */
-/* Drops structural metadata early if browser resolutions drop below typical full-HD values */
-@media (max-width: 1300px) {
-  .topnav-user-info, 
-  .topnav-section-divider {
+/* Responsive Handling: Shrinks visual metadata on tablets and below */
+@media (max-width: 1024px) {
+  .topnav-user-info, .topnav-section-divider {
     display: none;
   }
-  .topnav-item {
-    padding: 8px 10px;
-    font-size: 13px;
-  }
   .topnav-menu-wrapper {
-    gap: 2px;
+    gap: 4px;
   }
 }

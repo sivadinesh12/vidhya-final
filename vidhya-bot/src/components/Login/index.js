@@ -52,7 +52,7 @@ export default function Login({ onLogin }) {
         {/* Headline */}
         <h1 className="login-headline">Master Every<br /><em>Exam</em> with<br />Confidence.</h1>
 
-        {/* Added: Floating Sponsored Partners Slider */}
+        {/* Floating Sponsored Partners Slider */}
         <div className="partner-slider-wrap">
           <p className="partner-label">Our Sponsored Partners</p>
           <div className="partner-track">

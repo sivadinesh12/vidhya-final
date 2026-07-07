@@ -48,6 +48,36 @@
 
 .home-hero-content { min-width: 0; }
 
+/* ── BRAND LOGO & TEXT LOGO CONFIG ── */
+.home-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.home-brand-logo {
+  height: 64px; /* Set size for your icon/image */
+  width: auto;
+  object-fit: contain;
+}
+
+.home-brand-text {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 48px; /* High-impact text logo size */
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #101820;
+  line-height: 1;
+}
+
+.home-brand-text span {
+  background: linear-gradient(135deg, #2f9cff, #7c4dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .home-hero-tag {
   display: inline-flex;
   align-items: center;
@@ -65,11 +95,12 @@
 }
 
 .home-hero h1 {
-  font-family: "Playfair Display", serif;
-  font-size: 52px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 50px;       /* Slightly adjusted for optimal sans-serif tracking */
+  letter-spacing: -1.5px; /* Gives it that premium, tight tech dashboard look */
   color: #101820;
-  font-weight: 900;
-  line-height: 1.08;
+  font-weight: 800;       /* Deep bold punch */
+  line-height: 1.15;
   margin-bottom: 18px;
 }
 
@@ -78,7 +109,7 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-style: italic;
+  font-style: normal;     /* Removed italic so the sans-serif looks geometric and clean */
 }
 
 .home-hero p {
@@ -150,7 +181,7 @@
 }
 
 .home-stat-num {
-  font-family: "Playfair Display", serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 30px;
   font-weight: 900;
   background: linear-gradient(135deg, #2f9cff, #7c4dff);
@@ -340,6 +371,7 @@
 }
 
 .home-progress-pct {
+  font-family: "DM Sans", sans-serif;
   font-size: 11px;
   font-weight: 800;
   text-align: right;
@@ -378,6 +410,7 @@
 }
 
 .home-schedule-time {
+  font-family: "DM Sans", sans-serif;
   font-size: 11px;
   font-weight: 900;
   color: #2f9cff;
@@ -421,6 +454,12 @@
   .home-quick-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .home-brand-text {
+    font-size: 38px;
+  }
+  .home-brand-logo {
+    height: 50px;
+  }
 }
 
 @media (max-width: 500px) {
@@ -432,5 +471,11 @@
   }
   .home-hero-btns {
     flex-direction: column;
+  }
+  .home-brand-text {
+    font-size: 32px;
+  }
+  .home-brand-logo {
+    height: 42px;
   }
 }

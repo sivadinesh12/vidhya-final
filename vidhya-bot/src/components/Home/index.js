@@ -24,7 +24,13 @@ const QUICK = [
   { icon: "🎯", title: "Study Planner",sub: "Custom schedule",       path: "/study-planner" },
 ];
 
-export default function Home({ userName }) {
+// Made the numbers dynamic by passing them as arguments/props
+export default function Home({ 
+  userName, 
+  chaptersDone = 247, 
+  avgScore = 89, 
+  dayStreak = 18 
+}) {
   const navigate = useNavigate();
 
   return (
@@ -42,8 +48,14 @@ export default function Home({ userName }) {
                 <button className="home-btn-outline" onClick={() => navigate('/mock-tests')}>Take a Mock Test</button>
               </div>
             </div>
+            
+            {/* The program now maps using your dynamic prop variables */}
             <div className="home-hero-stats">
-              {[["247", "Chapters Done"], ["89%", "Avg. Score"], ["18", "Day Streak"]].map(([n, l]) => (
+              {[
+                [`${chaptersDone}`, "Chapters Done"], 
+                [`${avgScore}%`, "Avg. Score"], 
+                [`${dayStreak}`, "Day Streak"]
+              ].map(([n, l]) => (
                 <div key={l} className="home-stat-card">
                   <div className="home-stat-num">{n}</div>
                   <div className="home-stat-lbl">{l}</div>
