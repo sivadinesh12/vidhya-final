@@ -189,6 +189,31 @@ async def submit_test(attempt_id: str, body: SubmitTestSchema, current_user: Use
     return success_response("Test submitted successfully.", attempt.dict())
 
 
+# ── Admin: Get all attempts across all students ───────────────────────────────
+async def get_all_attempts_admin():
+    attempts = await TestAttempt.find({"is_submitted": True}).sort("-submitted_at").to_list()
+
+    student_ids = {a.student_id for a in attempts}
+    test_ids    = {a.test_id for a in attempts}
+
+    users = await User.find({"_id": {"$in": list(student_ids)}}).to_list()
+    tests = await MockTest.find({"_id": {"$in": list(test_ids)}}).to_list()
+    user_map = {str(u.id): u.name for u in users}
+    test_map = {str(t.id): t.title for t in tests}
+
+    results = [{
+        "id"        : str(a.id),
+        "user"      : user_map.get(a.student_id, "Unknown Student"),
+        "test"      : test_map.get(a.test_id, "Unknown Test"),
+        "score"     : a.score,
+        "total_marks": a.total_marks,
+        "percentage": a.percentage,
+        "date"      : a.submitted_at.isoformat() if a.submitted_at else None,
+    } for a in attempts]
+
+    return success_response("All attempts fetched.", results)
+
+
 # ── Student: Get my attempts ──────────────────────────────────────────────────
 async def get_my_attempts(current_user: User):
     attempts = await TestAttempt.find({

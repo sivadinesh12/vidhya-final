@@ -119,6 +119,7 @@ All prefixed with `/api/v1`
 | GET  | /users/:id | ✅ | Get one user |
 | PATCH | /users/:id | ✅ | Update own profile |
 | DELETE | /users/:id | ✅ Admin | Deactivate user |
+| PATCH | /users/:id/status | ✅ Admin | Activate/suspend user |
 | PATCH | /users/:id/role | ✅ Admin | Change user role |
 | GET  | /flashcards | ✅ | List my flashcards |
 | POST | /flashcards | ✅ | Create flashcard |
@@ -136,6 +137,7 @@ All prefixed with `/api/v1`
 | PATCH | /progress/chapters/:id | ✅ | Update chapter % |
 | PATCH | /progress/streak | ✅ | Update study streak |
 | GET  | /progress/leaderboard | ✅ Admin | Top students |
+| GET  | /mock-tests/admin/attempts | ✅ Admin | All students' test attempts |
 | POST | /upload/avatar | ✅ | Upload profile photo |
 | POST | /upload/image | ✅ | Upload question image |
 

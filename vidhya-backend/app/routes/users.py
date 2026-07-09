@@ -1,7 +1,7 @@
 """app/routes/users.py  -  User Routes"""
 from typing import Optional
 from fastapi import APIRouter, Depends, UploadFile, File
-from app.models.user import User, UserUpdateSchema, RoleUpdateSchema
+from app.models.user import User, UserUpdateSchema, RoleUpdateSchema, StatusUpdateSchema
 from app.middleware.auth_middleware import get_current_user, require_admin
 import app.controllers.user_controller as ctrl
 
@@ -35,6 +35,10 @@ async def update_user(
 @router.delete("/{user_id}")
 async def delete_user(user_id: str, _: User = Depends(require_admin)):
     return await ctrl.delete_user(user_id)
+
+@router.patch("/{user_id}/status")
+async def update_status(user_id: str, body: StatusUpdateSchema, _: User = Depends(require_admin)):
+    return await ctrl.update_status(user_id, body)
 
 @router.patch("/{user_id}/role")
 async def change_role(user_id: str, body: RoleUpdateSchema, _: User = Depends(require_admin)):

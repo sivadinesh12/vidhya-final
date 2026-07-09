@@ -161,3 +161,39 @@
     gap: 4px;
   }
 }
+
+/* Small tablets / large phones: menu becomes horizontally scrollable */
+@media (max-width: 768px) {
+  .topnav {
+    height: 60px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .topnav-icon-img { width: 38px; height: 46px; }
+  .topnav-text-img { height: 46px; }
+
+  .topnav-menu-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex: 1;
+    justify-content: flex-start;
+  }
+  .topnav-menu-wrapper::-webkit-scrollbar { display: none; }
+
+  .topnav-item { font-size: 13px; padding: 7px 10px; white-space: nowrap; }
+
+  .topnav-profile-group { gap: 8px; }
+  .topnav-avatar { width: 30px; height: 30px; font-size: 13px; }
+  .topnav-logout-btn { padding: 6px 10px; font-size: 12px; }
+}
+
+/* Phones — keep only icons in the menu to save space */
+@media (max-width: 480px) {
+  .topnav { padding: 0 10px; }
+  .topnav-icon-img { width: 32px; height: 38px; }
+  .topnav-text-img { height: 38px; }
+  .topnav-item-label { display: none; }
+  .topnav-item { padding: 8px; }
+  .topnav-logout-btn { padding: 6px 8px; font-size: 11px; }
+}

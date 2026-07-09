@@ -4,7 +4,7 @@ app/controllers/user_controller.py  -  User CRUD
 from datetime import datetime
 from typing import Optional
 from fastapi import HTTPException
-from app.models.user import User, UserUpdateSchema, RoleUpdateSchema
+from app.models.user import User, UserUpdateSchema, RoleUpdateSchema, StatusUpdateSchema
 from app.utils.response_helper import success_response
 
 
@@ -56,6 +56,17 @@ async def delete_user(user_id: str):
     user.is_active = False
     await user.save()
     return success_response("User account deactivated.", {"id": str(user.id)})
+
+
+async def update_status(user_id: str, body: StatusUpdateSchema):
+    user = await User.get(user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found.")
+    user.is_active = body.is_active
+    user.updated_at = datetime.utcnow()
+    await user.save()
+    state = "activated" if body.is_active else "suspended"
+    return success_response(f"User {state}.", user.to_safe_dict())
 
 
 async def change_role(user_id: str, body: RoleUpdateSchema):

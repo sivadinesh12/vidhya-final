@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: vidhya-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_EXPIRES_DAYS
+        value: "7"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: MAX_FILE_SIZE_MB
+        value: "5"
+      - key: RATE_LIMIT
+        value: 100/minute
+      - key: CLIENT_URL
+        sync: false

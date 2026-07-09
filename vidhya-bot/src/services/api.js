@@ -56,6 +56,7 @@ async function request(method, path, body = null, auth = true) {
 const get        = (path)       => request("GET",    path);
 const post       = (path, body) => request("POST",   path, body);
 const put        = (path, body) => request("PUT",    path, body);
+const patch      = (path, body) => request("PATCH",  path, body);
 const del        = (path)       => request("DELETE", path);
 const postNoAuth = (path, body) => request("POST",   path, body, false);
 
@@ -119,4 +120,16 @@ export const notifications = {
   list     : ()    => get("/notifications"),
   markRead : (id)  => post(`/notifications/${id}/read`),
   markAll  : ()    => post("/notifications/read-all"),
+};
+
+// ── ADMIN ─────────────────────────────────────────────────────────────────────
+export const admin = {
+  listUsers    : (params = {}) => {
+    const q = new URLSearchParams(params).toString();
+    return get(`/users${q ? `?${q}` : ""}`);
+  },
+  updateStatus : (userId, isActive) => patch(`/users/${userId}/status`, { is_active: isActive }),
+  changeRole   : (userId, role)     => patch(`/users/${userId}/role`,   { role }),
+  deleteUser   : (userId)           => del(`/users/${userId}`),
+  allAttempts  : ()                 => get("/mock-tests/admin/attempts"),
 };

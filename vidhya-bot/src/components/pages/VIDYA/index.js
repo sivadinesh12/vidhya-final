@@ -132,6 +132,7 @@ export default function VIDYAPage({ userName, onLogout }) {
   const [apiKey, setApiKey] = useState(localStorage.getItem("vidya_openrouter_key") || "");
   const [showKeyPrompt, setShowKeyPrompt] = useState(false);
   const [uploadedImage, setUploadedImage] = useState(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const fileInputRef = useRef(null);
   const chatboxRef = useRef(null);
@@ -375,8 +376,13 @@ export default function VIDYAPage({ userName, onLogout }) {
           </div>
         )}
 
+        {/* ── Mobile sidebar backdrop ── */}
+        {sidebarOpen && (
+          <div className="vidya-sidebar-backdrop" onClick={() => setSidebarOpen(false)} />
+        )}
+
         {/* ── Sidebar ── */}
-        <aside className="vidya-sidebar">
+        <aside className={`vidya-sidebar${sidebarOpen ? " open" : ""}`}>
           <div className="vidya-sidebar-top">
 
             {/* Brand */}
@@ -424,7 +430,7 @@ export default function VIDYAPage({ userName, onLogout }) {
           <div className="vidya-qt-wrap">
             <div className="vidya-qt-label">QUICK QUESTIONS</div>
             {VIDYA.quickTopics.map(q => (
-              <button key={q} className="vidya-qt-btn" onClick={() => sendMessage(q)}>
+              <button key={q} className="vidya-qt-btn" onClick={() => { sendMessage(q); setSidebarOpen(false); }}>
                 💬 {q}
               </button>
             ))}
@@ -448,6 +454,17 @@ export default function VIDYAPage({ userName, onLogout }) {
 
           {/* Header */}
           <div className="vidya-chat-header">
+            <button
+              className="vidya-hamburger-btn"
+              onClick={() => setSidebarOpen(v => !v)}
+              aria-label="Toggle menu"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
             <div>
               <div className="vidya-chat-header-name">VIDYA — AI Tutor</div>
               <div className="vidya-status-dot">

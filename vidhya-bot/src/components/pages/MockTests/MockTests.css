@@ -459,3 +459,11 @@
     font-size: 12px;
   }
 }
+
+/* Phones */
+@media (max-width: 480px) {
+  .mt-body { padding: 12px; }
+  .mt-palette-grid { grid-template-columns: repeat(4, 1fr); }
+  .mt-result-card { padding: 20px 16px; }
+  .mt-session-topbar { padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+}

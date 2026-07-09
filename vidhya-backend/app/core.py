@@ -32,6 +32,11 @@ limiter = Limiter(key_func=rate_limit_key, default_limits=[settings.RATE_LIMIT])
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if settings.ENVIRONMENT == "production":
+        if settings.JWT_SECRET == "change_this_in_production":
+            logger.warning("⚠️  JWT_SECRET is still the default value — set a real secret in production!")
+        if "localhost" in settings.MONGODB_URI:
+            logger.warning("⚠️  MONGODB_URI still points to localhost — set a real connection string in production!")
     await connect_db()
     logger.info(f"✅  Vidhya server ready  |  env={settings.ENVIRONMENT}")
     yield

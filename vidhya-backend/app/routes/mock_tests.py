@@ -36,6 +36,10 @@ async def submit_test(attempt_id: str, body: SubmitTestSchema, current_user: Use
 async def my_attempts(current_user: User = Depends(get_current_user)):
     return await ctrl.get_my_attempts(current_user)
 
+@router.get("/admin/attempts")
+async def all_attempts(_: User = Depends(require_admin)):
+    return await ctrl.get_all_attempts_admin()
+
 @router.get("/attempts/{attempt_id}")
 async def attempt_detail(attempt_id: str, current_user: User = Depends(get_current_user)):
     return await ctrl.get_attempt_detail(attempt_id, current_user)

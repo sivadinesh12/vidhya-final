@@ -3,8 +3,7 @@ import { useNavigate } from "react-router-dom";
 import icon from "../../assets/vidya_icon.png"
 import text from "../../assets/vidya_text.png"
 import "./index.css";
-
-const API_BASE_URL = "http://127.0.0.1:5000/api/v1";
+import { admin, clearSession, getUser } from "../../services/api";
 
 export default function AdminDashboard({ userName, onLogout }) {
   const navigate = useNavigate();
@@ -15,9 +14,17 @@ export default function AdminDashboard({ userName, onLogout }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    const currentUser = getUser();
+    if (!currentUser || currentUser.role !== "admin") {
+      onLogout();
+      navigate("/admin");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleLogout = () => {
-    // Clear the token on logout so nobody else can use it
-    localStorage.removeItem("token");
+    clearSession();
     onLogout();
     navigate("/admin");
   };
@@ -25,25 +32,8 @@ export default function AdminDashboard({ userName, onLogout }) {
   const fetchUsers = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem("token");
-      console.log("DEBUG: Sending Token to backend:", token); // <-- Verify this isn't null in your console!
-
-      const response = await fetch(`${API_BASE_URL}/users/`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }),
-        },
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error("API Error:", errorText);
-        throw new Error(`Failed to fetch users (${response.status})`);
-      }
-
-      const data = await response.json();
-      setUsers(data);
+      const result = await admin.listUsers({ limit: 100 });
+      setUsers(result.data || []);
     } catch (err) {
       console.error(err);
       setError(err.message);
@@ -55,24 +45,8 @@ export default function AdminDashboard({ userName, onLogout }) {
   const fetchTests = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem("token");
-      
-      const response = await fetch(`${API_BASE_URL}/tests`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }),
-        },
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error("API Error:", errorText);
-        throw new Error(`Failed to fetch tests (${response.status})`);
-      }
-
-      const data = await response.json();
-      setTests(data);
+      const result = await admin.allAttempts();
+      setTests(result.data || []);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -90,22 +64,12 @@ export default function AdminDashboard({ userName, onLogout }) {
   }, [activeTab]);
 
   const toggleUserStatus = async (userId, currentStatus) => {
-    const newStatus = currentStatus === "Active" ? "Suspended" : "Active";
+    const wasActive = currentStatus === "Active";
     try {
-      const token = localStorage.getItem("token");
-      const response = await fetch(`${API_BASE_URL}/users/${userId}/status`, {
-        method: "PUT",
-        headers: { 
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }), 
-        },
-        body: JSON.stringify({ status: newStatus })
-      });
-      if (response.ok) {
-        setUsers(users.map(u => u.id === userId ? { ...u, status: newStatus } : u));
-      }
+      await admin.updateStatus(userId, !wasActive);
+      setUsers(users.map(u => u.id === userId ? { ...u, is_active: !wasActive } : u));
     } catch (err) {
-      alert("Failed to update user status.");
+      alert(err.message || "Failed to update user status.");
     }
   };
 
@@ -113,18 +77,10 @@ export default function AdminDashboard({ userName, onLogout }) {
     if (!window.confirm("Are you sure you want to delete this user completely?")) return;
     
     try {
-      const token = localStorage.getItem("token");
-      const response = await fetch(`${API_BASE_URL}/users/${userId}`, {
-        method: "DELETE",
-        headers: {
-          ...(token && { Authorization: `Bearer ${token}` }),
-        }
-      });
-      if (response.ok) {
-        setUsers(users.filter(u => u.id !== userId));
-      }
+      await admin.deleteUser(userId);
+      setUsers(users.map(u => u.id === userId ? { ...u, is_active: false } : u));
     } catch (err) {
-      alert("Failed to delete user.");
+      alert(err.message || "Failed to delete user.");
     }
   };
 
@@ -174,23 +130,26 @@ export default function AdminDashboard({ userName, onLogout }) {
                 </tr>
               </thead>
               <tbody>
-                {users.map(user => (
-                  <tr key={user.id}>
-                    <td><strong>{user.name}</strong></td>
-                    <td>{user.email}</td>
-                    <td>
-                      <span className={`status-badge ${user.status?.toLowerCase() || 'active'}`}>
-                        {user.status || 'Active'}
-                      </span>
-                    </td>
-                    <td className="action-cells">
-                      <button className="block-btn" onClick={() => toggleUserStatus(user.id, user.status || 'Active')}>
-                        {user.status === "Active" || !user.status ? "Suspend" : "Activate"}
-                      </button>
-                      <button className="delete-btn" onClick={() => deleteUser(user.id)}>Delete</button>
-                    </td>
-                  </tr>
-                ))}
+                {users.map(user => {
+                  const isActive = user.is_active !== false;
+                  return (
+                    <tr key={user.id}>
+                      <td><strong>{user.name}</strong></td>
+                      <td>{user.email}</td>
+                      <td>
+                        <span className={`status-badge ${isActive ? "active" : "suspended"}`}>
+                          {isActive ? "Active" : "Suspended"}
+                        </span>
+                      </td>
+                      <td className="action-cells">
+                        <button className="block-btn" onClick={() => toggleUserStatus(user.id, isActive ? "Active" : "Suspended")}>
+                          {isActive ? "Suspend" : "Activate"}
+                        </button>
+                        <button className="delete-btn" onClick={() => deleteUser(user.id)}>Delete</button>
+                      </td>
+                    </tr>
+                  );
+                })}
                 {users.length === 0 && <tr><td colSpan="4">No users found in database.</td></tr>}
               </tbody>
             </table>
@@ -200,21 +159,17 @@ export default function AdminDashboard({ userName, onLogout }) {
           {!loading && activeTab === "progress" && (
             <table className="admin-table">
               <thead>
-                <tr><th>Student Name</th><th>Course Completion</th><th>Status</th></tr>
+                <tr><th>Student Name</th><th>Target Exam</th><th>Status</th></tr>
               </thead>
               <tbody>
                 {users.map(user => (
                   <tr key={user.id}>
                     <td><strong>{user.name}</strong></td>
-                    <td>
-                      <div className="progress-bar-bg">
-                        <div className="progress-bar-fill" style={{ width: `${user.progress || 0}%`, backgroundColor: (user.progress || 0) > 75 ? '#22c55e' : '#3b82f6' }}></div>
-                      </div>
-                      <span className="progress-text">{user.progress || 0}% Completed</span>
-                    </td>
-                    <td>{(user.progress || 0) > 50 ? "On Track" : "Needs Attention"}</td>
+                    <td>{user.target_exam || "—"}</td>
+                    <td>{user.is_active !== false ? "Active" : "Suspended"}</td>
                   </tr>
                 ))}
+                {users.length === 0 && <tr><td colSpan="3">No users found in database.</td></tr>}
               </tbody>
             </table>
           )}
@@ -243,16 +198,17 @@ export default function AdminDashboard({ userName, onLogout }) {
           {!loading && activeTab === "access" && (
             <table className="admin-table">
               <thead>
-                <tr><th>User Email</th><th>Last Login Timestamp</th><th>IP / Location</th></tr>
+                <tr><th>User Email</th><th>Last Login Timestamp</th><th>Role</th></tr>
               </thead>
               <tbody>
                 {users.map(user => (
                   <tr key={user.id}>
                     <td>{user.email}</td>
-                    <td>{user.lastLogin ? new Date(user.lastLogin).toLocaleString() : "Never logged in"}</td>
-                    <td>{user.ipAddress || "Unknown"}</td>
+                    <td>{user.last_login ? new Date(user.last_login).toLocaleString() : "Never logged in"}</td>
+                    <td>{user.role || "user"}</td>
                   </tr>
                 ))}
+                {users.length === 0 && <tr><td colSpan="3">No users found in database.</td></tr>}
               </tbody>
             </table>
           )}

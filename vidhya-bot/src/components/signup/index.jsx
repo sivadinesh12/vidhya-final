@@ -2,12 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./index.css";
 import vidyaLogo from "../../assets/logo.png";
-const API_URL = "http://127.0.0.1:5000/api/v1";
-
-const saveSession = (token, user) => {
-  localStorage.setItem("vidhya_token", token);
-  localStorage.setItem("vidhya_user", JSON.stringify(user));
-};
+import { auth, saveSession } from "../../services/api";
 
 export default function Signup({ onLogin }) {
   const [name,             setName]             = useState("");
@@ -57,30 +52,22 @@ export default function Signup({ onLogin }) {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_URL}/auth/signup`, {
-        method : "POST",
-        headers: { "Content-Type": "application/json" },
-        body   : JSON.stringify({
-          name,
-          email       : email.toLowerCase(),
-          password,
-          target_exam : getTargetExam(),
-        }),
+      const result = await auth.signup({
+        name,
+        email: email.toLowerCase(),
+        password,
+        target_exam: getTargetExam(),
       });
-      const data = await res.json();
 
-      if (res.ok && data.success) {
-        // Account created successfully in the backend
-        saveSession(data.data.token, data.data.user);
-        if (onLogin) onLogin(data.data.user.name);
-        
-        // Navigate to the welcome page instead of home
-        navigate("/welcome"); 
+      if (result.success) {
+        saveSession(result.data.token, result.data.user);
+        if (onLogin) onLogin(result.data.user.name);
+        navigate("/welcome");
       } else {
-        setError(data.detail || data.message || "Signup failed. Please try again.");
+        setError(result.message || "Signup failed.");
       }
-    } catch {
-      setError("Cannot reach server. Make sure your Python backend is running on port 5000.");
+    } catch (err) {
+      setError(err.message || "Cannot reach server. Make sure your backend is running.");
     } finally {
       setLoading(false);
     }

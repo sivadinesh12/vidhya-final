@@ -1,8 +1,14 @@
+# dependencies
+/node_modules
 
-node_modules/
+# production build
+/build
 
-vidhya-bot/node_modules/
+# env files (keep .env.example / committed defaults out of secrets)
+.env.local
+.env.*.local
 
-node_modules/
-
-vidhya-bot/node_modules/
+# misc
+.DS_Store
+*.log
+npm-debug.log*

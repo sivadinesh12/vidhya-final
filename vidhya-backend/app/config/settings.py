@@ -10,16 +10,17 @@ class Settings(BaseSettings):
     PORT        : int = 5000
     ENVIRONMENT : str = "development"
 
-    # MongoDB
+    # MongoDB — set via .env locally, or via your host's environment variables in production.
+    # Do NOT commit real credentials here.
     MONGODB_URI : str = "mongodb://localhost:27017/vidhya"
 
-    # JWT
+    # JWT — MUST be overridden with a long random secret in production
     JWT_SECRET      : str = "change_this_in_production"
     JWT_ALGORITHM   : str = "HS256"
     JWT_EXPIRES_DAYS: int = 7
 
     # Google OAuth
-    GOOGLE_CLIENT_ID: str = ""
+    GOOGLE_CLIENT_ID: str = "803792661988-1mfd36s2pbpi5i54bb2hl9r167061cei.apps.googleusercontent.com"
 
     # File Uploads
     MAX_FILE_SIZE_MB: int = 5

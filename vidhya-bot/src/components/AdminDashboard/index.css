@@ -210,3 +210,56 @@
 }
 .progress-text { font-size: 11px; color: #64748b; }
 .score-cell { font-weight: 700; color: #0f172a; }
+
+/* ── Responsive breakpoints ─────────────────────────── */
+
+/* Tablets / small laptops */
+@media (max-width: 1024px) {
+  .admin-sidebar { width: 210px; }
+  .admin-header { padding: 0 24px; }
+  .admin-content-card { margin: 20px 24px; }
+}
+
+/* Small tablets — sidebar collapses into a horizontal top bar */
+@media (max-width: 860px) {
+  .admin-dash-wrap { flex-direction: column; height: auto; min-height: 100vh; }
+
+  .admin-sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+  .admin-brand-header { padding: 6px 0; border-bottom: none; }
+  .admin-text { height: 40px; }
+  .headericon { height: 28px; }
+  .admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 8px 0;
+    flex-grow: 0;
+  }
+  .admin-nav button { padding: 8px 12px; font-size: 13px; }
+  .admin-logout-zone {
+    border-top: none;
+    padding: 6px 0 6px auto;
+    margin-left: auto;
+  }
+  .admin-profile { margin-bottom: 6px; }
+
+  .admin-main { overflow: visible; }
+  .admin-header { padding: 0 16px; height: auto; min-height: 64px; flex-wrap: wrap; gap: 10px; }
+  .admin-content-card { margin: 16px; overflow-x: auto; }
+  .admin-table { min-width: 640px; }
+}
+
+/* Phones */
+@media (max-width: 500px) {
+  .admin-header h1 { font-size: 16px; }
+  .admin-action-btn { padding: 8px 14px; font-size: 13px; }
+  .admin-content-card { margin: 12px; }
+  .admin-table th, .admin-table td { padding: 12px 14px; font-size: 12px; }
+  .progress-bar-bg { width: 100px; }
+  .action-cells { flex-wrap: wrap; }
+}

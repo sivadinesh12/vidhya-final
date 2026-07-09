@@ -102,3 +102,7 @@ class UserUpdateSchema(BaseModel):
 
 class RoleUpdateSchema(BaseModel):
     role: Role
+
+
+class StatusUpdateSchema(BaseModel):
+    is_active: bool

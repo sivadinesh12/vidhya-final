@@ -479,3 +479,98 @@
   margin-top: 12px !important;
   margin-bottom: 0 !important;
 }
+
+/* ── Hamburger (mobile sidebar toggle) ─────────────── */
+.vidya-hamburger-btn {
+  display: none;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid #21262d;
+  color: #e6edf3;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+.vidya-hamburger-btn:hover { border-color: var(--vidya-accent); }
+
+/* Backdrop shown behind the drawer on mobile */
+.vidya-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 999;
+}
+
+/* ── Responsive breakpoints ─────────────────────────── */
+
+/* Laptops / small desktops */
+@media (max-width: 1200px) {
+  .vidya-sidebar { width: 260px; min-width: 260px; }
+  .vidya-avatar-stage { height: 180px; }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .vidya-sidebar { width: 230px; min-width: 230px; }
+  .vidya-avatar-stage { height: 160px; }
+  .vidya-teacher-info h2 { font-size: 1.05rem; }
+  .vidya-chatbox { padding: 20px; }
+  .vidya-msg { max-width: 85%; }
+}
+
+/* Small tablets / large phones — sidebar becomes an off-canvas drawer */
+@media (max-width: 860px) {
+  .vidya-root { position: relative; overflow: hidden; }
+
+  .vidya-hamburger-btn { display: flex; }
+
+  .vidya-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 280px;
+    min-width: 280px;
+    max-width: 82vw;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 8px 0 24px rgba(0,0,0,0.4);
+  }
+  .vidya-sidebar.open { transform: translateX(0); }
+
+  .vidya-sidebar-backdrop { display: block; }
+
+  .vidya-chat-main { width: 100%; }
+  .vidya-chat-header { padding: 12px 16px; }
+  .vidya-chatbox { padding: 18px 16px; }
+  .vidya-msg { max-width: 88%; }
+  .vidya-input-area { padding: 12px 14px; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .vidya-chat-header-name { font-size: 0.92rem; }
+  .vidya-exam-ind { font-size: 0.6rem; padding: 3px 8px; }
+  .vidya-status-dot { font-size: 0.62rem; }
+  .vidya-chatbox { padding: 14px 12px; gap: 12px; }
+  .vidya-msg { max-width: 92%; font-size: 0.85rem; padding: 11px 14px; }
+  .vidya-input { font-size: 0.85rem; padding: 11px 13px; }
+  .vidya-send-btn { width: 40px; height: 40px; }
+  .vidya-input-area { padding: 10px 12px; gap: 8px; }
+  .vidya-key-modal { padding: 28px 22px; }
+  .vidya-key-modal h2 { font-size: 17px; }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .vidya-sidebar { width: 240px; min-width: 240px; }
+  .vidya-chat-header-name { font-size: 0.85rem; }
+  .vidya-msg { font-size: 0.8rem; padding: 10px 12px; }
+  .vidya-send-btn { width: 36px; height: 36px; }
+}

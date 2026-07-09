@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom"; 
 import "./index.css"; 
+import { auth, saveSession } from "../../services/api";
 
 import vidyaIcon from "../../assets/vidya_icon.png"; 
 import vidyaText from "../../assets/vidya_text.png"; 
@@ -9,16 +10,34 @@ export default function AdminLogin({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate(); 
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email || !password) { setError("Please enter your admin credentials."); return; }
     if (!emailRegex.test(email)) { setError("Please enter a valid email format."); return; }
-    
+
     setError("");
-    onLogin("Admin"); 
-    navigate("/admin-dashboard"); // Change this to wherever your admin dashboard is
+    setLoading(true);
+    try {
+      const result = await auth.login({ email, password });
+      if (!result.success) {
+        setError(result.message || "Login failed.");
+        return;
+      }
+      if (result.data.user.role !== "admin") {
+        setError("This account does not have admin access.");
+        return;
+      }
+      saveSession(result.data.token, result.data.user);
+      onLogin("Admin");
+      navigate("/admin-dashboard");
+    } catch (err) {
+      setError(err.message || "Login failed.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -51,7 +70,9 @@ export default function AdminLogin({ onLogin }) {
           </div>
           
           {/* Fixed: Arrow symbol removed from the button text below */}
-          <button className="admin-btn" onClick={handleSubmit}>Authenticate</button>
+          <button className="admin-btn" onClick={handleSubmit} disabled={loading}>
+            {loading ? "Authenticating…" : "Authenticate"}
+          </button>
           
           <div className="admin-footer">
             Student instead? <button onClick={() => navigate("/login")}>Return to Student Portal</button>
